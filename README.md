@@ -116,7 +116,3 @@ python -m latentlens compare --models pca ae --dims 32 64 \
 ## Tests and publishing
 
 Run `python -m unittest discover -v` for model, gradient, serialization, corruption and browser parity checks. Node.js and PyTorch enable the optional checks. [CI](.github/workflows/ci.yml) runs on pushes and pull requests, builds the static site and exercises it in Chromium. Publishing requires a separate manual choice on main. [Deployment instructions](docs/pages.md)
-
-## Credits
-
-LatentLens builds on **Group 08’s deep learning coursework**. The original group implemented dense networks, optimizers, PCA, autoencoders, CNN kernels and visualization experiments. The project integrates those components into a tested package with optimized kernels, matched benchmarks and an offline interactive dashboard. See [module origins](docs/guide.md#engine-and-origins) and [dataset provenance](reference/README.md).
