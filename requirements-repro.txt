@@ -1,0 +1,7 @@
+# Reference numeric environment (Python 3.12). PyTorch is separate for CPU-only installs.
+numpy==1.26.4
+Pillow==10.3.0
+scipy==1.13.1
+scikit-learn==1.4.2
+threadpoolctl==3.5.0
+joblib==1.4.2

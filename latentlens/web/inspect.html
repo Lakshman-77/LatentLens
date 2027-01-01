@@ -1,0 +1,27 @@
+<div id="inspector" hidden>
+<div class="heading"><div><h1>Inside the CNN</h1><p>Follow a digit through the network and inspect what each channel detects.</p></div>
+<div class="actions"><button id="back">← Edit digit</button><div class="tabs"><button id="useClean">Clean</button><button id="useNoise" class="active">Noisy</button></div></div></div>
+<section>
+<div class="line"><h2>Class activation · Grad-CAM</h2><span id="cnnScore" class="tag"></span></div>
+<div class="camLayout"><div id="sourceImg" class="figure"></div><div id="overlay" class="figure"></div>
+<div><b>Target digit</b><div id="classes"></div><div class="line legend">Low <i></i> High</div>
+<p class="small" id="camHelp"></p></div></div>
+</section>
+<section><div class="line"><h2>Layer explorer</h2><span id="sparsity" class="tag"></span></div>
+<div id="flow"></div>
+<div id="spatial"><div><div class="line"><b>Feature maps</b><select id="sortMaps" aria-label="Channel order"><option value="mean">Highest mean</option><option value="index">Channel number</option></select></div><div id="channels"></div><p class="small">Select a channel. Bright pixels indicate strong activations relative to that channel’s maximum.</p></div>
+<div><div class="line"><b id="neuron"></b><button id="peak">Peak</button></div>
+<div id="images"></div><div id="cellInfo"></div>
+<p class="small" id="fieldHelp"></p>
+<p class="small">Select a location on the activation map or use its arrow keys. The dashed box marks the full receptive field. The green box estimates the strongest connected response after smoothing.</p></div></div>
+<div id="denseLayer" hidden></div>
+</section>
+</div>
+<div id="atlas" hidden>
+<div class="heading"><div><h1>Latent space</h1><p>Explore how each model groups handwritten digits and where it makes mistakes.</p></div><div class="actions"><select id="projection" aria-label="Projection"><option>PCA</option><option>t-SNE</option></select><select id="embedding" aria-label="Representation model"></select></div></div>
+<div class="atlasLayout"><section><div class="line"><h2>Feature projection</h2><span class="tag" id="variance"></span></div><div id="plot"></div><div id="legend"></div><p class="small" id="projectionHelp"></p></section>
+<section><div class="line"><h2>Confusion matrix</h2><select id="units" aria-label="Matrix units"><option>Counts</option><option>Recall %</option></select></div>
+<p class="small">Rows show true digits. Columns show predictions.</p><div id="matrix"></div><p id="facts" class="small"></p></section></div>
+<section><div class="line"><h2 id="selection"></h2><div class="actions"><button id="errors">Errors only</button><button id="allPoints">All points</button></div></div>
+<div id="cases"></div><p class="small">Select a point or matrix cell to filter examples. Select an image to load the clean example in the playground.</p></section>
+</div>

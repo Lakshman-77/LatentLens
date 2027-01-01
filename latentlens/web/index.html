@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatentLens · Digit playground</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#6547e9"/><g stroke="white" stroke-width="1.8" fill="none"><ellipse cx="14" cy="18" rx="6" ry="11" transform="rotate(26 14 18)"/><ellipse cx="22" cy="18" rx="6" ry="11" transform="rotate(26 22 18)"/></g></svg>LatentLens</div>
+<nav><button id="play" class="active">Playground</button><button id="explain">Explain CNN</button><button id="space">Latent space</button><button id="bench">Benchmarks</button></nav>
+<span class="status"><i></i> Running locally</span>
+</div></header>
+<main class="wrap">
+<div id="lab">
+<div class="heading"><div><h1>Digit playground</h1><p>See how six models read the same digit under noise.</p></div>
+<div class="actions"><button id="inspectInput">Explain CNN ↗</button><button id="reset"><span data-icon="reset"></span>Reset</button><button class="primary" id="save"><span data-icon="down"></span>Export results</button></div></div>
+<div class="layout">
+<section class="control"><div><h2>Input digit</h2>
+<div class="tabs" id="sources"><button class="active" data-mode="sample">Samples</button><button data-mode="draw">Draw</button><button data-mode="upload">Upload</button></div>
+<div class="board"><canvas id="digit" width="392" height="392" aria-label="Digit input canvas"></canvas>
+<span id="hint" hidden></span><button id="clear" title="Clear drawing" aria-label="Clear drawing" hidden><span data-icon="trash"></span></button></div>
+<div class="pick" id="pick"></div>
+<div id="drawing" hidden><label>Brush <input type="range" id="brush" min="12" max="54" value="30"></label><button id="undo">Undo</button></div>
+<div id="uploading" hidden><button id="choose">Choose image</button><input hidden type="file" id="file" accept="image/png,image/jpeg,image/webp"></div>
+<p class="small" id="message"></p>
+</div><hr><div>
+<div class="line"><h2>Noise controls</h2><button class="icon" id="reroll" title="New random pattern" aria-label="New random pattern"><span data-icon="shuffle"></span></button></div>
+<label class="field">Noise type<select id="kind"><option value="gaussian">Gaussian</option><option value="salt-pepper">Salt &amp; pepper</option><option value="mask">Pixel masking</option></select></label>
+<label for="level" class="line">Pixel corruption <output id="amount">20%</output></label>
+<input type="range" id="level" min="0" max="100" value="20"><div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+<p class="small" id="noiseHelp"></p></div>
+</section>
+<div class="right">
+<section><div class="line"><h2>Reconstruction lab</h2><span class="tag">28 × 28 px</span></div>
+<div id="recons"></div>
+<p class="small" id="mseHelp">Lower mean squared error (MSE) means a closer match to the clean digit.</p></section>
+<section class="results"><div class="line"><h2>Model comparison</h2><button id="select"><span data-icon="sliders"></span>Models <span id="count">6</span></button></div>
+<div id="choices" hidden></div>
+<div id="table"><div class="row labels"><span>Model</span><span>Clean</span><span>Noisy</span><span>Confidence on noisy input</span></div><div id="predictions"></div></div>
+<p class="small" id="tip">Select a row to inspect class probabilities. Confidence is a model score, not measured accuracy.</p>
+</section>
+</div></div></div>
+<div id="stats" hidden><div class="heading"><div><h1>Benchmarks</h1><p>Recorded validation results from the six saved models.</p></div></div>
+<section id="rob"><div class="line"><h2>Accuracy under noise</h2><select id="metric" aria-label="Benchmark noise type"></select></div><div id="curves"></div><p class="small" id="about"></p></section>
+<section id="performance"><div class="line"><h2>CNN performance</h2><select id="operation" aria-label="Benchmark operation"><option value="inference">Inference</option><option value="sgd_step">SGD training step</option></select></div><div id="speed"></div><p class="small" id="conditions"></p></section></div>
+<!--INSPECT-->
+<footer>LatentLens &nbsp; / &nbsp; Five-class digit recognition &nbsp; · &nbsp; Images stay on this device</footer>
+</main>
+<dialog id="zoom"><div class="line"><h2 id="detail"></h2><button id="close">Close</button></div><div id="large"></div></dialog>
+<script>const bundle=/*BUNDLE*/;</script>
+<script>/*ENGINE*/</script><script>/*APP*/</script></body></html>
