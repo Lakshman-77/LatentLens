@@ -1,5 +1,7 @@
 # LatentLens
 
+[![Open live demo](docs/images/live-demo.svg)](https://lakshman-77.github.io/LatentLens/)
+
 **Which digit models still work when the input breaks down?** Draw a digit, corrupt its pixels and compare six classifiers on the same image. Follow the prediction through a CNN, inspect its gradients, then find similar mistakes in the validation set.
 
 [Run locally](#run-locally) · [Architecture](docs/architecture.md) · [Reproduce results](#reproduce-results) · [Dashboard guide](docs/guide.md) · [GitHub Pages setup](docs/pages.md)
